@@ -1,0 +1,17 @@
+# Windows / Docker Desktop: bind propagation "rslave" is unsupported for host "/".
+# Re-declare the monitor's read-only host mounts without propagation.
+services:
+  monitor:
+    volumes: !override
+      - type: bind
+        source: /proc
+        target: /host/proc
+        read_only: true
+      - type: bind
+        source: /
+        target: /host/root
+        read_only: true
+      - type: bind
+        source: ${SYSTEM_MONITOR_DATA_PATH:-/var/lib/docker}
+        target: /host/data
+        read_only: true
