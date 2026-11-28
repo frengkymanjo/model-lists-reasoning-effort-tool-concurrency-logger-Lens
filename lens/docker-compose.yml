@@ -104,7 +104,8 @@ services:
     networks:
       - lens-monitor
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3100/health/live"]
+      test:
+        ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3100/health/live"]
       interval: 10s
       timeout: 5s
       retries: 10
@@ -138,7 +139,11 @@ services:
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
     healthcheck:
-      test: ["CMD-SHELL", 'redis-cli --no-auth-warning -a "$$REDIS_PASSWORD" ping | grep PONG']
+      test:
+        [
+          "CMD-SHELL",
+          'redis-cli --no-auth-warning -a "$$REDIS_PASSWORD" ping | grep PONG',
+        ]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -186,7 +191,8 @@ services:
       redis:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3001/health/ready"]
+      test:
+        ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:3001/health/ready"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -228,7 +234,8 @@ services:
       api:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/health/live"]
+      test:
+        ["CMD", "wget", "--spider", "-q", "http://127.0.0.1:8080/health/live"]
       interval: 10s
       timeout: 5s
       retries: 10
